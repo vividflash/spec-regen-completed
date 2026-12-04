@@ -54,6 +54,7 @@ import net.runelite.client.chat.ChatMessageManager;
 import net.runelite.client.chat.QueuedMessage;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 
@@ -165,9 +166,23 @@ public class SpecRegenCompletedPlugin extends Plugin
         // audio line itself is the client's to release: AudioPlayer hands out a
         // self-closing one.
         running = false;
-        log.debug("[state] shutDown");
+        if (log.isDebugEnabled())
+        {
+            log.debug("[state] shutDown");
+        }
         loadedSounds.clear();
         lastEnergy = NO_READING;
+    }
+
+    // Each feature logs its settings once at startup; this logs every later change, so a
+    // setting switched mid-session shows up in the dev log too.
+    @Subscribe
+    public void onConfigChanged(ConfigChanged event)
+    {
+        if (log.isDebugEnabled() && SpecRegenCompletedConfig.GROUP.equals(event.getGroup()))
+        {
+            log.debug("[config] changed {}: {} -> {}", event.getKey(), event.getOldValue(), event.getNewValue());
+        }
     }
 
     @Subscribe
@@ -366,7 +381,10 @@ public class SpecRegenCompletedPlugin extends Plugin
         int volume = config.volume();
         if (volume <= 0)
         {
-            log.debug("[sound] skipped, volume is 0");
+            if (log.isDebugEnabled())
+            {
+                log.debug("[sound] skipped, volume is 0");
+            }
             return false;
         }
 
@@ -382,7 +400,10 @@ public class SpecRegenCompletedPlugin extends Plugin
         {
             if (!running)
             {
-                log.debug("[sound] dropped, plugin is shut down");
+                if (log.isDebugEnabled())
+                {
+                    log.debug("[sound] dropped, plugin is shut down");
+                }
                 return;
             }
 
@@ -428,7 +449,10 @@ public class SpecRegenCompletedPlugin extends Plugin
         }
         catch (RejectedExecutionException e)
         {
-            log.debug("Executor rejected a spec sound, the client is shutting down");
+            if (log.isDebugEnabled())
+            {
+                log.debug("Executor rejected a spec sound, the client is shutting down");
+            }
         }
     }
 
@@ -446,7 +470,7 @@ public class SpecRegenCompletedPlugin extends Plugin
         {
             if (in == null)
             {
-                log.warn("{} is not in the plugin jar", sound.getResource());
+                log.error("{} is not in the plugin jar", sound.getResource());
                 return null;
             }
 
@@ -460,7 +484,7 @@ public class SpecRegenCompletedPlugin extends Plugin
         }
         catch (IOException e)
         {
-            log.warn("Could not read {}", sound.getResource(), e);
+            log.error("Could not read {}", sound.getResource(), e);
             return null;
         }
     }
