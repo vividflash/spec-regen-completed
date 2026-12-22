@@ -75,10 +75,10 @@ public class SpecRegenCompletedPlugin extends Plugin
 
     private static final String LAST_SEEN_VERSION_KEY = "lastSeenVersion";
 
-    private static final String VERSION = "1.3";
+    private static final String VERSION = "1.4";
     private static final String UPDATE_MESSAGE =
         "Spec Regen Completed v" + VERSION
-            + ": Now also plays at full Energy by Default";
+            + ": Added missing Weapons: Dawnbringer, Rod of Ivandis and Vesta's blighted longsword";
 
     private static final Color NOTICE_COLOR = new Color(0x480000);
 

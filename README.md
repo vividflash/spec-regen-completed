@@ -11,7 +11,7 @@ does not, because the energy was already past 25.
 While Liquid adrenaline from the Tombs of Amascut is active, every cost is
 halved, so a dragon dagger sounds at 12.5 percent.
 
-Weapons with no special attack are silent. 103 weapons are covered, including
+Weapons with no special attack are silent. 106 weapons are covered, including
 their ornament-kit, corrupted, recoloured and charge-tier forms.
 
 ## Features
